@@ -1,0 +1,347 @@
+/* ═══════════════════════════════════════════════════
+   SAJIRA LANDING PAGE — style.css
+   Base · Typography · Layout · Variables
+═══════════════════════════════════════════════════ */
+
+/* ── GOOGLE FONTS ── */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── CSS VARIABLES ── */
+:root {
+  /* Color Palette */
+  --pine:    #202808;
+  --kombu:   #33432B;
+  --dingley: #6A784D;
+  --sage:    #A4AC86;
+  --brandy:  #DEC59E;
+  --copper:  #C4866D;
+  --bone:    #EBE3D2;
+  --cream:   #F7F3EC;
+
+  /* Semantic */
+  --bg-dark:    var(--pine);
+  --bg-mid:     var(--kombu);
+  --bg-light:   var(--cream);
+  --text-light: #F7F3EC;
+  --text-dark:  #1a1a0f;
+  --text-muted: rgba(247,243,236,0.55);
+  --accent:     var(--brandy);
+  --accent2:    var(--copper);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Spacing */
+  --section-pad: clamp(80px, 10vw, 140px);
+  --max-w:       1200px;
+
+  /* Transitions */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-light);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--pine); }
+::-webkit-scrollbar-thumb { background: var(--dingley); border-radius: 2px; }
+
+/* ── TYPOGRAPHY ── */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(3rem, 6vw, 6rem); }
+h2 { font-size: clamp(2.2rem, 4vw, 3.8rem); }
+h3 { font-size: clamp(1.4rem, 2vw, 2rem); }
+
+p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+a { text-decoration: none; color: inherit; }
+
+img { display: block; max-width: 100%; }
+
+/* ── LAYOUT HELPERS ── */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 60px);
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brandy);
+  border: 1px solid rgba(222,197,158,0.3);
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+
+.text-center { text-align: center; }
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.35;
+}
+
+/* ── NAVBAR ── */
+#mainNav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px clamp(20px, 5vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.5s var(--ease), padding 0.4s var(--ease);
+}
+
+#mainNav.scrolled {
+  background: rgba(32, 40, 8, 0.96);
+  backdrop-filter: blur(12px);
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(106,120,77,0.2);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--bone);
+  letter-spacing: 0.05em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(247,243,236,0.7);
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--brandy); }
+
+.nav-cta {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.btn-nav-outline {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 22px;
+  border: 1px solid rgba(222,197,158,0.4);
+  border-radius: 100px;
+  color: var(--brandy);
+  transition: all 0.3s var(--ease);
+}
+
+.btn-nav-outline:hover {
+  background: rgba(222,197,158,0.1);
+  border-color: var(--brandy);
+}
+
+.btn-nav-fill {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 22px;
+  border-radius: 100px;
+  background: var(--brandy);
+  color: var(--pine);
+  transition: all 0.3s var(--ease);
+}
+
+.btn-nav-fill:hover {
+  background: var(--bone);
+  transform: translateY(-1px);
+}
+
+/* ── MOBILE NAV ── */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-hamburger span {
+  width: 24px; height: 1.5px;
+  background: var(--bone);
+  transition: all 0.3s;
+}
+
+#mobileMenu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(32,40,8,0.98);
+  z-index: 999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+#mobileMenu.open { display: flex; }
+
+#mobileMenu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--bone);
+  letter-spacing: 0.05em;
+}
+
+#mobileMenu .mobile-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  width: 220px;
+}
+
+#mobileMenu .btn-nav-fill,
+#mobileMenu .btn-nav-outline {
+  text-align: center;
+  padding: 13px 22px;
+  font-size: 0.85rem;
+}
+
+.menu-close {
+  position: absolute;
+  top: 24px; right: 24px;
+  font-size: 1.6rem;
+  color: var(--bone);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.menu-close:hover { opacity: 1; }
+
+/* ── BUTTONS (Global) ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 100px;
+  background: var(--brandy);
+  color: var(--pine);
+  transition: all 0.35s var(--ease);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--bone);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(222,197,158,0.25);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 15px 36px;
+  border-radius: 100px;
+  border: 1px solid rgba(222,197,158,0.70);
+  color: var(--brandy);
+  transition: all 0.35s var(--ease);
+  cursor: pointer;
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: rgba(222,197,158,0.08);
+  border-color: var(--brandy);
+  transform: translateY(-2px);
+}
+
+/* ── SECTION TRANSITIONS (gradient background per section) ── */
+.section-pine   { background: var(--pine); }
+.section-kombu  { background: var(--kombu); }
+.section-sage   { background: linear-gradient(180deg, var(--kombu) 0%, #2d3d24 100%); }
+.section-brandy { background: linear-gradient(180deg, #2d3d24 0%, #3a3020 100%); }
+.section-bone   { background: linear-gradient(180deg, #3a3020 0%, var(--bone) 100%); color: var(--text-dark); }
+.section-bone p { color: rgba(26,26,15,0.65); }
+.section-bone .section-label { color: var(--kombu); border-color: rgba(51,67,43,0.3); }
+
+/* ── DIVIDER LINE ── */
+.divider {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--brandy), transparent);
+  margin: 20px auto;
+}
+
+/* ── RESPONSIVE BREAKPOINTS ── */
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+
+  h1 { font-size: clamp(2.4rem, 8vw, 3.5rem); }
+  h2 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+}

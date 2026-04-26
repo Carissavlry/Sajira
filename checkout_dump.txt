@@ -1,0 +1,242 @@
+﻿@extends('layouts.app')
+@section('title', 'Checkout')
+
+@section('content')
+
+<div class="max-w-2xl mx-auto px-4 py-6">
+
+    <h1 class="text-xl font-bold text-gray-800 mb-6">Checkout</h1>
+
+    @if(session('error'))
+        <div class="bg-red-50 border border-red-200 text-red-700 rounded-xl px-4 py-3 mb-4 text-sm">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @php
+        $cartItems = $merchantCart['items'] ?? [];
+        $total = collect($cartItems)->sum(fn($item) => $item['product']['disc_price'] * $item['qty']);
+    @endphp
+
+    <form method="POST" action="{{ route('consumer.checkout.store') }}" id="checkout-form">
+        @csrf
+        <input type="hidden" name="merchant_id" value="{{ $mid }}">
+        {{-- Ringkasan Pesanan --}}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-4">
+            <h2 class="font-semibold text-gray-800 mb-3"> {{ $merchant->store_name }}</h2>
+            <div class="space-y-3">
+                @foreach($cartItems as $pid => $item)
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-gray-700">
+                        {{ $item['product']['name'] }}
+                        <span class="text-gray-400">Ã—{{ $item['qty'] }}</span>
+                    </span>
+                    <span class="font-medium">
+                        Rp {{ number_format($item['product']['disc_price'] * $item['qty'], 0, ',', '.') }}
+                    </span>
+                </div>
+                @endforeach
+            </div>
+            <div class="border-t border-gray-100 mt-3 pt-3 flex justify-between items-center">
+                <span class="font-semibold text-gray-800">Total</span>
+                <span class="text-xl font-bold text-green-600">
+                    Rp {{ number_format($total, 0, ',', '.') }}
+                </span>
+            </div>
+        </div>
+
+        {{-- Metode Pengambilan --}}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-4">
+            <h2 class="font-semibold text-gray-800 mb-3">Metode Pengambilan</h2>
+            <div class="grid grid-cols-2 gap-3">
+                <label id="label-takeaway" class="delivery-option border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-green-400 transition text-center {{ old('deliv_mtd') === 'takeaway' ? 'border-green-500 bg-green-50' : '' }}">
+                    <input type="radio" name="deliv_mtd" value="takeaway" class="hidden"
+                           {{ old('deliv_mtd') === 'takeaway' ? 'checked' : '' }}>
+                    <p class="text-2xl mb-1"></p>
+                    <p class="font-medium text-sm">Take-away</p>
+                    <p class="text-xs text-gray-400">Ambil sendiri</p>
+                </label>
+                <label id="label-delivery" class="delivery-option border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-green-400 transition text-center {{ old('deliv_mtd') === 'delivery' ? 'border-green-500 bg-green-50' : '' }}">
+                    <input type="radio" name="deliv_mtd" value="delivery" class="hidden"
+                           {{ old('deliv_mtd') === 'delivery' ? 'checked' : '' }}>
+                    <p class="text-2xl mb-1"></p>
+                    <p class="font-medium text-sm">Delivery</p>
+                    <p class="text-xs text-gray-400">Diantar ke alamat</p>
+                </label>
+            </div>
+            @error('deliv_mtd')
+                <p class="text-red-500 text-xs mt-2">{{ $message }}</p>
+            @enderror
+
+            {{-- Alamat Delivery --}}
+            <div id="delivery-address" class="mt-3 {{ old('deliv_mtd') === 'delivery' ? '' : 'hidden' }}">
+                <label class="block text-sm font-medium text-gray-700 mb-1">Alamat Pengiriman</label>
+                <textarea name="deliv_addr" rows="2"
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                    placeholder="Masukkan alamat lengkap pengiriman">{{ old('deliv_addr', auth()->user()->address) }}</textarea>
+                @error('deliv_addr')
+                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
+
+        {{-- Metode Pembayaran --}}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-4">
+            <h2 class="font-semibold text-gray-800 mb-3">Metode Pembayaran</h2>
+            <div class="space-y-2" id="payment-options">
+                <label class="payment-opt flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-green-400 transition {{ old('pay_mtd') === 'bayar_ditempat' ? 'border-green-500 bg-green-50' : '' }}" data-for="takeaway">
+                    <input type="radio" name="pay_mtd" value="bayar_ditempat"
+                           {{ old('pay_mtd') === 'bayar_ditempat' ? 'checked' : '' }}>
+                    <div>
+                        <p class="font-medium text-sm">Bayar di Tempat</p>
+                        <p class="text-xs text-gray-400">Bayar saat ambil pesanan</p>
+                    </div>
+                </label>
+                <label class="payment-opt flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-green-400 transition {{ old('pay_mtd') === 'cod' ? 'border-green-500 bg-green-50' : '' }}" data-for="delivery">
+                    <input type="radio" name="pay_mtd" value="cod"
+                           {{ old('pay_mtd') === 'cod' ? 'checked' : '' }}>
+                    <div>
+                        <p class="font-medium text-sm">ðŸ  COD (Cash on Delivery)</p>
+                        <p class="text-xs text-gray-400">Bayar saat pesanan tiba</p>
+                    </div>
+                </label>
+                <label class="payment-opt flex items-center gap-3 border-2 border-gray-200 rounded-xl p-4 cursor-pointer hover:border-green-400 transition {{ old('pay_mtd') === 'transfer' ? 'border-green-500 bg-green-50' : '' }}" data-for="both">
+                    <input type="radio" name="pay_mtd" value="transfer"
+                           {{ old('pay_mtd') === 'transfer' ? 'checked' : '' }}>
+                    <div>
+                        <p class="font-medium text-sm">Transfer Bank</p>
+                        <p class="text-xs text-gray-400">Upload bukti setelah order</p>
+                    </div>
+                </label>
+            </div>
+            @error('pay_mtd')
+                <p class="text-red-500 text-xs mt-2">{{ $message }}</p>
+            @enderror
+        </div>
+
+        {{-- Catatan --}}
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 mb-4">
+            <h2 class="font-semibold text-gray-800 mb-3">Catatan (Opsional)</h2>
+            <textarea name="notes" rows="2"
+                class="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-green-500"
+                placeholder="Contoh: tidak pakai sambal, tolong dibungkus rapi...">{{ old('notes') }}</textarea>
+        </div>
+
+        {{-- Submit --}}
+        <button type="submit" id="submit-btn"
+            class="w-full bg-green-600 text-white py-4 rounded-2xl font-bold text-lg hover:bg-green-700 transition">
+            âœ… Pesan Sekarang
+        </button>
+
+    </form>
+</div>
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    // â”€â”€ Init: sembunyikan opsi yang tidak relevan saat load â”€â”€
+    const currentDeliv = document.querySelector('input[name="deliv_mtd"]:checked');
+    applyDeliveryMethod(currentDeliv ? currentDeliv.value : null);
+
+    // â”€â”€ Klik label metode pengambilan â”€â”€
+    document.querySelectorAll('.delivery-option').forEach(function (label) {
+        label.addEventListener('click', function () {
+            const radio = this.querySelector('input[type="radio"]');
+            if (!radio) return;
+            radio.checked = true;
+
+            // Reset semua label
+            document.querySelectorAll('.delivery-option').forEach(function (l) {
+                l.classList.remove('border-green-500', 'bg-green-50');
+                l.classList.add('border-gray-200');
+            });
+            // Aktifkan label yang dipilih
+            this.classList.add('border-green-500', 'bg-green-50');
+            this.classList.remove('border-gray-200');
+
+            applyDeliveryMethod(radio.value);
+        });
+    });
+
+    // â”€â”€ Klik label metode pembayaran â”€â”€
+    document.querySelectorAll('.payment-opt').forEach(function (label) {
+        label.addEventListener('click', function () {
+            document.querySelectorAll('.payment-opt').forEach(function (l) {
+                l.classList.remove('border-green-500', 'bg-green-50');
+                l.classList.add('border-gray-200');
+            });
+            this.classList.add('border-green-500', 'bg-green-50');
+            this.classList.remove('border-gray-200');
+        });
+    });
+
+    // â”€â”€ Submit form â€” proteksi double submit yang benar â”€â”€
+    const form = document.getElementById('checkout-form');
+    const btn  = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', function (e) {
+
+        // Validasi: metode pengambilan harus dipilih
+        const delivMtd = form.querySelector('input[name="deliv_mtd"]:checked');
+        if (!delivMtd) {
+            e.preventDefault();
+            alert('Pilih metode pengambilan terlebih dahulu.');
+            return;
+        }
+
+        // Validasi: metode pembayaran harus dipilih
+        const payMtd = form.querySelector('input[name="pay_mtd"]:checked');
+        if (!payMtd) {
+            e.preventDefault();
+            alert('Pilih metode pembayaran terlebih dahulu.');
+            return;
+        }
+
+        // Validasi: jika delivery, cek metode bayar yang visible
+        if (delivMtd.value === 'delivery') {
+            const delivAddr = form.querySelector('textarea[name="deliv_addr"]');
+            if (delivAddr && !delivAddr.value.trim()) {
+                e.preventDefault();
+                alert('Masukkan alamat pengiriman terlebih dahulu.');
+                return;
+            }
+        }
+
+        // Semua valid â€” disable tombol SETELAH validasi lulus
+        btn.disabled = true;
+        btn.textContent = 'â³ Memproses...';
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+        // Safety fallback: re-enable setelah 15 detik jika server error
+        setTimeout(function () {
+            btn.disabled = false;
+            btn.textContent = 'âœ… Pesan Sekarang';
+            btn.classList.remove('opacity-70', 'cursor-not-allowed');
+        }, 15000);
+    });
+
+    // â”€â”€ Fungsi apply metode pengiriman â”€â”€
+    function applyDeliveryMethod(method) {
+        const addrDiv = document.getElementById('delivery-address');
+
+        // Tampilkan / sembunyikan alamat delivery
+        if (addrDiv) {
+            addrDiv.classList.toggle('hidden', method !== 'delivery');
+        }
+
+        // Filter opsi pembayaran
+        document.querySelectorAll('.payment-opt').forEach(function (el) {
+            const forAttr = el.dataset.for;
+            const radio   = el.querySelector('input[type="radio"]');
+            const visible = !method || forAttr === 'both' || forAttr === method;
+
+            el.classList.toggle('hidden', !visible);
+            if (!visible && radio) radio.checked = false;
+        });
+    }
+});
+</script>
+@endpush
+
+@endsection

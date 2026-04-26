@@ -1,0 +1,5 @@
+﻿                : '')
+            +'<div style="font-size:11px;color:#6b7280;margin-bottom:6px">'+(m.address||'')+'</div>'
+            +(m.open_time ? '<div style="font-size:11px;color:#16a34a;font-weight:600">ÃƒÂ°Ã…Â¸Ã¢â‚¬Â¢Ã‚Â '+m.open_time+' - '+m.close_time+'</div>' : '')
+            +'</div>';
+

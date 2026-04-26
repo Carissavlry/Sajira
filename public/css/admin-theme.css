@@ -1,0 +1,326 @@
+﻿/* SAJIRA ADMIN PREMIUM GREEN THEME */
+:root {
+    --sajira-darkest:  #051F20;
+    --sajira-dark:     #0B2B26;
+    --sajira-mid-dark: #163832;
+    --sajira-mid:      #235347;
+    --sajira-light:    #8EB69B;
+    --sajira-lightest: #DAF1DE;
+    --sajira-surface:  #F4FAF6;
+}
+body { background-color: #f8faf9 !important; font-family: "Manrope", sans-serif !important; }
+aside { background: linear-gradient(180deg, #051F20 0%, #0B2B26 40%, #163832 100%) !important; border-right: none !important; box-shadow: 4px 0 24px rgba(5,31,32,0.18) !important; }
+aside .border-b { border-color: rgba(142,182,155,0.15) !important; }
+aside .border-t { border-color: rgba(142,182,155,0.15) !important; background: rgba(5,31,32,0.3) !important; }
+aside .sajira-wordmark, aside .font-bold.text-green-600 { color: #DAF1DE !important; }
+aside .text-gray-400 { color: rgba(142,182,155,0.6) !important; }
+aside nav p.text-gray-400 { color: #8EB69B !important; opacity: 0.5; }
+aside nav a { color: rgba(218,241,222,0.75) !important; border-radius: 14px !important; }
+aside nav a:hover { background-color: rgba(142,182,155,0.12) !important; color: #DAF1DE !important; }
+aside nav a.bg-green-50, aside nav a.text-green-700 { background: linear-gradient(135deg,rgba(142,182,155,0.22),rgba(35,83,71,0.35)) !important; color: #DAF1DE !important; border: 1px solid rgba(142,182,155,0.2) !important; }
+aside .text-gray-800 { color: #DAF1DE !important; }
+aside .bg-green-100 { background: rgba(142,182,155,0.2) !important; }
+aside .text-green-600 { color: #DAF1DE !important; }
+aside button.text-red-500 { color: #fca5a5 !important; border-radius: 14px !important; }
+aside .bg-yellow-400 { background: linear-gradient(135deg,#f59e0b,#d97706) !important; }
+header { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; border-bottom: 1px solid rgba(142,182,155,0.15) !important; box-shadow: 0 4px 24px rgba(5,31,32,0.25) !important; }
+header h1 { color: #DAF1DE !important; font-weight: 800 !important; }
+header .text-gray-400 { color: #8EB69B !important; opacity: 0.7; }
+header .text-gray-500 { color: #8EB69B !important; }
+header button.bg-gray-100 { background: rgba(142,182,155,0.2) !important; border: 1px solid rgba(142,182,155,0.3) !important; border-radius: 12px !important; }
+.shadow-sm { box-shadow: 0 2px 16px rgba(5,31,32,0.07) !important; }
+.rounded-2xl { border-radius: 20px !important; }
+button.bg-green-600, a.bg-green-600 { background: linear-gradient(135deg, #235347 0%, #163832 100%) !important; box-shadow: 0 4px 14px rgba(35,83,71,0.3) !important; color: #DAF1DE !important; font-weight: 700 !important; }
+button.bg-green-600:hover, a.bg-green-600:hover { background: linear-gradient(135deg, #163832 0%, #051F20 100%) !important; transform: translateY(-1px) !important; }
+button.bg-gray-100, a.bg-gray-100 { background-color: #F4FAF6 !important; color: #163832 !important; border: 1px solid rgba(142,182,155,0.25) !important; }
+nav.fixed.bottom-0 { background: rgba(255,255,255,0.95) !important; backdrop-filter: blur(16px) !important; border-top: 1px solid rgba(142,182,155,0.2) !important; box-shadow: 0 -4px 24px rgba(5,31,32,0.08) !important; }
+#more-menu { background: #ffffff !important; border-radius: 24px 24px 0 0 !important; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F4FAF6; }
+::-webkit-scrollbar-thumb { background: #8EB69B; border-radius: 99px; }
+.flex-1.flex.flex-col.md\:ml-64 { min-width: 0 !important; overflow-x: hidden !important; }
+main { overflow-x: hidden !important; }
+table { min-width: 600px; }
+#dark-icon { font-size: 16px !important; line-height: 1 !important; }
+
+/* DARK MODE */
+.dark body, .dark .flex.min-h-screen, .dark main, .dark .bg-gray-50 { background-color: #0f172a !important; }
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-gray-100 { background-color: #1e293b !important; }
+.dark aside { background: linear-gradient(180deg, #051F20 0%, #0B2B26 40%, #163832 100%) !important; }
+.dark header { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; }
+.dark header h1 { color: #DAF1DE !important; }
+.dark .text-gray-800 { color: #f1f5f9 !important; }
+.dark .text-gray-700 { color: #e2e8f0 !important; }
+.dark .text-gray-600 { color: #cbd5e1 !important; }
+.dark .text-gray-500 { color: #94a3b8 !important; }
+.dark .text-gray-400 { color: #64748b !important; }
+.dark .border-gray-100, .dark .border-gray-200 { border-color: rgba(255,255,255,0.06) !important; }
+.dark table thead { background: #1e293b !important; }
+.dark table thead th { color: #94a3b8 !important; }
+.dark table tbody tr { background-color: #1e293b !important; }
+.dark table tbody tr:hover { background-color: #273549 !important; }
+.dark table tbody td { color: #e2e8f0 !important; }
+.dark input, .dark textarea, .dark select { background-color: #273549 !important; color: #e2e8f0 !important; }
+.dark nav.fixed.bottom-0 { background: rgba(15,23,42,0.97) !important; }
+.dark #more-menu { background: #1e293b !important; }
+
+/* Fix gap putih di admin - wrapper area */
+.flex.min-h-screen {
+    background-color: #f8faf9 !important;
+}
+
+.flex-1.flex.flex-col.md\:ml-64 {
+    background-color: #f8faf9 !important;
+}
+
+/* Fix gap putih atas */
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+
+
+
+
+
+/* Fix gap sidebar top */
+aside.fixed {
+    top: 0 !important;
+    left: 0 !important;
+}
+
+
+
+/* Gap putih atas header */
+.flex-1.flex.flex-col.md\:ml-64 {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Fix celah antara sidebar dan content */
+aside.fixed {
+    border-right: none !important;
+    box-shadow: 4px 0 0 0 #163832 !important;
+}
+
+
+/* Fix gap atas - negative margin */
+
+
+
+
+
+
+
+/* Fix gap scrollbar verifikasi merchant */
+body:has(#merchant-search) {
+    overflow-y: scroll !important;
+    scrollbar-width: none !important;
+}
+
+body:has(#merchant-search)::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* Fix gap scrollbar verifikasi merchant */
+body:has(#merchant-search) {
+    overflow-y: scroll !important;
+    scrollbar-width: none !important;
+}
+
+body:has(#merchant-search)::-webkit-scrollbar {
+    display: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Fix gap scrollbar - paksa ada tapi invisible */
+html {
+    overflow-y: scroll !important;
+    scrollbar-width: none !important;
+}
+html::-webkit-scrollbar {
+    width: 0px !important;
+    background: transparent !important;
+}
+
+/* Fix kolom jam buka tabel merchant */
+table td:nth-child(4) {
+    white-space: nowrap !important;
+    font-size: 11px !important;
+}
+/* Mobile bottom nav - admin style */
+nav.fixed.bottom-0 {
+    background: linear-gradient(135deg, #051F20 0%, #163832 50%, #235347 100%) !important;
+    border-top: 2px solid rgba(142,182,155,0.3) !important;
+    box-shadow: 0 -4px 24px rgba(5,31,32,0.3) !important;
+}
+
+nav.fixed.bottom-0 a,
+nav.fixed.bottom-0 button {
+    color: rgba(218,241,222,0.5) !important;
+}
+
+nav.fixed.bottom-0 a.text-green-600,
+nav.fixed.bottom-0 a.text-white {
+    color: #DAF1DE !important;
+}
+
+/* Dark mode */
+.dark nav.fixed.bottom-0 {
+    background: linear-gradient(135deg, #051F20 0%, #163832 50%, #235347 100%) !important;
+}
+/* Mobile nav - icon & text putih */
+nav.fixed.bottom-0 a span,
+nav.fixed.bottom-0 button span,
+nav.fixed.bottom-0 a,
+nav.fixed.bottom-0 button {
+    color: rgba(218,241,222,0.5) !important;
+}
+
+nav.fixed.bottom-0 a.text-green-600,
+nav.fixed.bottom-0 a.text-green-600 span {
+    color: #DAF1DE !important;
+}
+
+/* Menu Lainnya popup - dark green style */
+#more-menu,
+#consumer-more-menu {
+    background: linear-gradient(180deg, #163832 0%, #0B2B26 100%) !important;
+    border-radius: 24px 24px 0 0 !important;
+}
+
+#more-menu .border-b,
+#consumer-more-menu .border-b {
+    border-color: rgba(142,182,155,0.2) !important;
+}
+
+#more-menu p,
+#consumer-more-menu p {
+    color: #DAF1DE !important;
+}
+
+#more-menu a,
+#consumer-more-menu a {
+    color: rgba(218,241,222,0.8) !important;
+}
+
+#more-menu a:hover,
+#consumer-more-menu a:hover {
+    background: rgba(142,182,155,0.15) !important;
+    color: #DAF1DE !important;
+}
+
+#more-menu button,
+#consumer-more-menu button {
+    color: rgba(218,241,222,0.6) !important;
+}
+
+#more-menu .text-red-500 {
+    color: #fca5a5 !important;
+}
+/* More menu - semua teks putih */
+#more-menu a span,
+#more-menu a,
+#more-menu p.font-semibold,
+#more-menu .text-gray-700,
+#more-menu .text-gray-500,
+#more-menu .text-gray-400 {
+    color: rgba(218,241,222,0.85) !important;
+}
+
+#more-menu .material-symbols-outlined {
+    color: rgba(218,241,222,0.85) !important;
+}
+
+#more-menu .bg-green-600 {
+    background: rgba(142,182,155,0.3) !important;
+    color: #DAF1DE !important;
+}
+/* More menu admin - dark green style */
+#more-menu {
+    background: linear-gradient(180deg, #163832 0%, #0B2B26 100%) !important;
+}
+
+#more-menu .border-b,
+#more-menu .border-t {
+    border-color: rgba(142,182,155,0.2) !important;
+}
+
+#more-menu p.font-semibold,
+#more-menu p.text-sm,
+#more-menu p.text-xs,
+#more-menu .text-gray-700,
+#more-menu .text-gray-800,
+#more-menu .text-gray-400 {
+    color: rgba(218,241,222,0.7) !important;
+}
+
+#more-menu a {
+    color: rgba(218,241,222,0.8) !important;
+}
+
+#more-menu a span {
+    color: rgba(218,241,222,0.8) !important;
+}
+
+#more-menu a.bg-green-50 {
+    background: rgba(142,182,155,0.2) !important;
+    color: #DAF1DE !important;
+}
+
+#more-menu a.bg-green-50 span {
+    color: #DAF1DE !important;
+}
+
+#more-menu .text-green-600 {
+    color: #DAF1DE !important;
+}
+
+#more-menu .text-red-500 {
+    color: #fca5a5 !important;
+}
+
+#more-menu .text-red-500 span {
+    color: #fca5a5 !important;
+}
+/* Dark mode - more menu tetap hijau gelap */
+.dark #more-menu {
+    background: linear-gradient(180deg, #163832 0%, #0B2B26 100%) !important;
+}
+
+.dark #more-menu .border-b,
+.dark #more-menu .border-t {
+    border-color: rgba(142,182,155,0.2) !important;
+}
+
+.dark #more-menu p,
+.dark #more-menu a,
+.dark #more-menu a span,
+.dark #more-menu .text-gray-700,
+.dark #more-menu .text-gray-800,
+.dark #more-menu .text-gray-400 {
+    color: rgba(218,241,222,0.8) !important;
+}
+
+.dark #more-menu a.bg-green-50 {
+    background: rgba(142,182,155,0.2) !important;
+    color: #DAF1DE !important;
+}
+
+.dark #more-menu .text-red-500,
+.dark #more-menu .text-red-500 span {
+    color: #fca5a5 !important;
+}

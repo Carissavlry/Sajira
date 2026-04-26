@@ -1,0 +1,103 @@
+﻿/* SAJIRA MERCHANT PREMIUM GREEN THEME */
+:root {
+    --sajira-darkest:  #051F20;
+    --sajira-dark:     #0B2B26;
+    --sajira-mid-dark: #163832;
+    --sajira-mid:      #235347;
+    --sajira-light:    #8EB69B;
+    --sajira-lightest: #DAF1DE;
+    --sajira-surface:  #F4FAF6;
+}
+body { background-color: #f8faf9 !important; font-family: "Manrope", sans-serif !important; }
+aside { background: linear-gradient(180deg, #051F20 0%, #0B2B26 40%, #163832 100%) !important; border-right: none !important; box-shadow: 4px 0 24px rgba(5,31,32,0.18) !important; }
+aside .border-b { border-color: rgba(142,182,155,0.15) !important; }
+aside .border-t { border-color: rgba(142,182,155,0.15) !important; background: rgba(5,31,32,0.3) !important; }
+aside a { color: rgba(218,241,222,0.75) !important; border-radius: 14px !important; }
+aside a:hover { background-color: rgba(142,182,155,0.12) !important; color: #DAF1DE !important; }
+aside a.bg-green-50, aside a.text-green-700 { background: linear-gradient(135deg,rgba(142,182,155,0.22),rgba(35,83,71,0.35)) !important; color: #DAF1DE !important; border: 1px solid rgba(142,182,155,0.2) !important; }
+aside .text-gray-800 { color: #DAF1DE !important; }
+aside .text-gray-400 { color: rgba(142,182,155,0.6) !important; }
+aside .text-gray-600 { color: rgba(218,241,222,0.75) !important; }
+aside .font-bold, aside .font-semibold { color: #DAF1DE !important; }
+aside .bg-green-100 { background: rgba(142,182,155,0.2) !important; }
+aside .text-green-600 { color: #DAF1DE !important; }
+aside button.text-red-500 { color: #fca5a5 !important; border-radius: 14px !important; }
+aside .bg-yellow-400 { background: linear-gradient(135deg,#f59e0b,#d97706) !important; }
+header { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; border-bottom: 1px solid rgba(142,182,155,0.15) !important; box-shadow: 0 4px 24px rgba(5,31,32,0.25) !important; }
+header h1, header .font-bold, header .font-semibold { color: #DAF1DE !important; }
+header .text-gray-400, header .text-gray-500, header .text-gray-600 { color: #8EB69B !important; }
+header .text-gray-700, header .text-gray-800 { color: #DAF1DE !important; }
+header button.bg-gray-100 { background: rgba(142,182,155,0.2) !important; border: 1px solid rgba(142,182,155,0.3) !important; border-radius: 12px !important; }
+button.bg-green-600, a.bg-green-600 { background: linear-gradient(135deg, #235347 0%, #163832 100%) !important; box-shadow: 0 4px 14px rgba(35,83,71,0.3) !important; color: #DAF1DE !important; font-weight: 700 !important; }
+button.bg-green-600:hover, a.bg-green-600:hover { background: linear-gradient(135deg, #163832 0%, #051F20 100%) !important; transform: translateY(-1px) !important; }
+button.bg-gray-100, a.bg-gray-100 { background-color: #F4FAF6 !important; color: #163832 !important; border: 1px solid rgba(142,182,155,0.25) !important; }
+.shadow-sm { box-shadow: 0 2px 16px rgba(5,31,32,0.07) !important; }
+.rounded-2xl { border-radius: 20px !important; }
+nav.fixed.bottom-0 { background: linear-gradient(135deg, #051F20 0%, #163832 50%, #235347 100%) !important; border-top: 2px solid rgba(142,182,155,0.3) !important; box-shadow: 0 -4px 24px rgba(5,31,32,0.3) !important; }
+nav.fixed.bottom-0 a, nav.fixed.bottom-0 button { color: rgba(218,241,222,0.5) !important; }
+nav.fixed.bottom-0 a span, nav.fixed.bottom-0 button span { color: rgba(218,241,222,0.5) !important; }
+nav.fixed.bottom-0 a.text-green-600, nav.fixed.bottom-0 a.text-green-600 span { color: #DAF1DE !important; }
+nav.fixed.bottom-0 svg { color: inherit !important; stroke: currentColor !important; }
+#merchant-more-menu { background: linear-gradient(180deg, #163832 0%, #0B2B26 100%) !important; border-radius: 24px 24px 0 0 !important; }
+#merchant-more-menu .border-b { border-color: rgba(142,182,155,0.2) !important; }
+#merchant-more-menu p, #merchant-more-menu a, #merchant-more-menu a span, #merchant-more-menu button { color: rgba(218,241,222,0.8) !important; }
+#merchant-more-menu a:hover { background: rgba(142,182,155,0.15) !important; }
+#merchant-more-menu a.bg-green-50 { background: rgba(142,182,155,0.2) !important; color: #DAF1DE !important; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F4FAF6; }
+::-webkit-scrollbar-thumb { background: #8EB69B; border-radius: 99px; }
+.flex-1.flex.flex-col { min-width: 0 !important; overflow-x: hidden !important; }
+main { overflow-x: hidden !important; }
+/* DARK MODE */
+.dark body, .dark .flex.min-h-screen, .dark main, .dark .bg-gray-50 { background-color: #0f172a !important; }
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-gray-100 { background-color: #1e293b !important; }
+.dark aside { background: linear-gradient(180deg, #051F20 0%, #0B2B26 40%, #163832 100%) !important; }
+.dark header { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; }
+.dark header h1, .dark header .font-bold, .dark header .font-semibold { color: #DAF1DE !important; }
+.dark header .text-gray-400, .dark header .text-gray-500, .dark header .text-gray-600 { color: #8EB69B !important; }
+.dark .text-gray-900 { color: #f8fafc !important; }
+.dark .text-gray-800 { color: #f1f5f9 !important; }
+.dark .text-gray-700 { color: #e2e8f0 !important; }
+.dark .text-gray-600 { color: #cbd5e1 !important; }
+.dark .text-gray-500 { color: #94a3b8 !important; }
+.dark .text-gray-400 { color: #64748b !important; }
+.dark .border-gray-100, .dark .border-gray-200 { border-color: rgba(255,255,255,0.06) !important; }
+.dark table thead { background: #1e293b !important; }
+.dark table thead th { color: #94a3b8 !important; }
+.dark table tbody tr { background-color: #1e293b !important; }
+.dark table tbody tr:hover { background-color: #273549 !important; }
+.dark table tbody td { color: #e2e8f0 !important; }
+.dark input, .dark textarea, .dark select { background-color: #273549 !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,0.1) !important; }
+.dark nav.fixed.bottom-0 { background: rgba(15,23,42,0.97) !important; border-top-color: rgba(255,255,255,0.06) !important; }
+.dark #more-menu { background: #1e293b !important; }
+.dark .shadow-sm { box-shadow: 0 2px 16px rgba(0,0,0,0.3) !important; }
+
+/* Fix avatar header */
+header .bg-green-100 {
+    background: rgba(142,182,155,0.3) !important;
+    color: #DAF1DE !important;
+}
+
+header .text-green-600 {
+    color: #DAF1DE !important;
+}
+
+header .bg-gray-100 {
+    background: rgba(142,182,155,0.2) !important;
+    color: #DAF1DE !important;
+}
+/* Ganti logo storefront merchant → bintang seperti admin/consumer */
+aside .w-9.h-9.rounded-xl.bg-green-600 svg path {
+    d: path("M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09ZM18.259 8.715 18 9.75l-.259-1.035a3.375 3.375 0 0 0-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 0 0 2.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 0 0 2.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 0 0-2.456 2.456Z") !important;
+}
+
+/* Hapus badge Aktif/Pending */
+aside .mt-3.px-1 .inline-flex {
+    display: none !important;
+}
+/* Logo merchant - gradient sama seperti admin/consumer */
+aside .w-9.h-9.rounded-xl.bg-green-600 {
+    background: linear-gradient(135deg, #235347 0%, #163832 100%) !important;
+    box-shadow: 0 4px 14px rgba(35,83,71,0.4) !important;
+}

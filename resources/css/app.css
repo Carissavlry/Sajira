@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@400..700,0..1&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html, body {
+        font-family: 'Manrope', sans-serif;
+    }
+}
+
+@layer components {
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 575, 'GRAD' 0, 'opsz' 24;
+        line-height: 1;
+    }
+
+    .sajira-wordmark {
+        font-family: 'Manrope', sans-serif;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+    }
+
+    .sajira-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.95rem;
+        background: linear-gradient(135deg, #7dc0a7 0%, #0d5c44 100%);
+        color: #ffffff;
+        box-shadow: 0 12px 24px rgba(13, 92, 68, 0.22);
+    }
+
+    .sajira-mark .material-symbols-outlined {
+        font-size: 1.2rem;
+        font-variation-settings: 'FILL' 1, 'wght' 650, 'GRAD' 0, 'opsz' 24;
+    }
+}
+
+/* ============================================================
+   SAJIRA DARK MODE — DITAMBAHKAN KE APP.CSS
+   ============================================================ */
+.dark body { background-color: #0f172a !important; }
+.dark main { background-color: #0f172a !important; }
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-gray-50 { background-color: #0f172a !important; }
+.dark .bg-gray-100 { background-color: #1e293b !important; }
+.dark .text-gray-800 { color: #f1f5f9 !important; }
+.dark .text-gray-700 { color: #e2e8f0 !important; }
+.dark .text-gray-600 { color: #cbd5e1 !important; }
+.dark .text-gray-500 { color: #94a3b8 !important; }
+.dark .text-gray-400 { color: #64748b !important; }
+.dark .border-gray-100 { border-color: rgba(255,255,255,0.06) !important; }
+.dark .border-gray-200 { border-color: rgba(255,255,255,0.06) !important; }
+.dark table thead { background: #1e293b !important; }
+.dark table thead th { color: #94a3b8 !important; }
+.dark table tbody tr { background-color: #1e293b !important; }
+.dark table tbody tr:hover { background-color: #273549 !important; }
+.dark table tbody td { color: #e2e8f0 !important; }
+.dark aside { background: linear-gradient(180deg, #051F20 0%, #0B2B26 40%, #163832 100%) !important; }
+.dark header { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; }
+.dark header h1 { color: #DAF1DE !important; }
+.dark nav.fixed.bottom-0 { background: rgba(15,23,42,0.97) !important; }
+.dark #more-menu { background: #1e293b !important; }
+.dark input, .dark textarea, .dark select { background-color: #273549 !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,0.1) !important; }
+.dark .divide-gray-100 > * { border-color: rgba(255,255,255,0.06) !important; }

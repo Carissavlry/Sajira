@@ -1,0 +1,267 @@
+﻿/* ============================================================
+   SAJIRA CONSUMER — PREMIUM GREEN THEME
+   Palet: #051F20 | #0B2B26 | #163832 | #235347 | #8EB69B | #DAF1DE
+   Hanya styling — tidak mengubah fungsi/logika apapun
+   ============================================================ */
+:root {
+    --sajira-darkest:  #051F20;
+    --sajira-dark:     #0B2B26;
+    --sajira-mid-dark: #163832;
+    --sajira-mid:      #235347;
+    --sajira-light:    #8EB69B;
+    --sajira-lightest: #DAF1DE;
+    --sajira-surface:  #F4FAF6;
+}
+
+/* BODY */
+body { background-color: #f8faf9 !important; font-family: "Manrope", sans-serif !important; }
+
+/* NAVBAR DESKTOP */
+nav.hidden.md\:flex {
+    background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important;
+    border-bottom: 1px solid rgba(142,182,155,0.15) !important;
+    box-shadow: 0 4px 24px rgba(5,31,32,0.25) !important;
+}
+nav.hidden.md\:flex .sajira-wordmark { color: #DAF1DE !important; }
+nav.hidden.md\:flex .text-green-600 { color: #DAF1DE !important; }
+nav.hidden.md\:flex .text-gray-600 { color: rgba(218,241,222,0.75) !important; }
+nav.hidden.md\:flex .text-gray-800 { color: #DAF1DE !important; }
+nav.hidden.md\:flex a:hover { background-color: rgba(142,182,155,0.15) !important; color: #DAF1DE !important; }
+nav.hidden.md\:flex .bg-green-50 { background: rgba(142,182,155,0.2) !important; }
+nav.hidden.md\:flex .bg-gray-50 { background: rgba(142,182,155,0.1) !important; }
+nav.hidden.md\:flex .border-gray-200 { border-color: rgba(142,182,155,0.2) !important; }
+
+/* MOBILE HEADER */
+header {
+    background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important;
+    border-bottom: 1px solid rgba(142,182,155,0.15) !important;
+    box-shadow: 0 4px 24px rgba(5,31,32,0.25) !important;
+}
+header .text-gray-800, header .font-bold, header .font-semibold { color: #DAF1DE !important; }
+header .text-gray-600, header .text-gray-500, header .text-gray-400 { color: rgba(218,241,222,0.7) !important; }
+header .bg-gray-100 { background: rgba(142,182,155,0.2) !important; }
+header .text-green-600 { color: #DAF1DE !important; }
+
+/* BOTTOM NAV MOBILE */
+nav.fixed.bottom-0 {
+    background: linear-gradient(135deg, #051F20 0%, #163832 50%, #235347 100%) !important;
+    border-top: 2px solid rgba(142,182,155,0.3) !important;
+    box-shadow: 0 -4px 24px rgba(5,31,32,0.3) !important;
+}
+nav.fixed.bottom-0 a, nav.fixed.bottom-0 button { color: rgba(218,241,222,0.5) !important; }
+nav.fixed.bottom-0 a span, nav.fixed.bottom-0 button span { color: rgba(218,241,222,0.5) !important; }
+nav.fixed.bottom-0 a.text-green-600, nav.fixed.bottom-0 a.text-green-600 span { color: #DAF1DE !important; }
+nav.fixed.bottom-0 .text-green-600 { color: #DAF1DE !important; }
+
+/* BUTTONS */
+button.bg-green-600, a.bg-green-600 { background: linear-gradient(135deg, #235347 0%, #163832 100%) !important; box-shadow: 0 4px 14px rgba(35,83,71,0.3) !important; color: #DAF1DE !important; font-weight: 700 !important; }
+button.bg-green-600:hover, a.bg-green-600:hover { background: linear-gradient(135deg, #163832 0%, #051F20 100%) !important; transform: translateY(-1px) !important; }
+
+/* CARDS */
+.shadow-sm { box-shadow: 0 2px 16px rgba(5,31,32,0.07) !important; }
+.rounded-2xl { border-radius: 20px !important; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F4FAF6; }
+::-webkit-scrollbar-thumb { background: #8EB69B; border-radius: 99px; }
+
+/* ============================================================
+   DARK MODE — NAVBAR & HEADER TETAP HIJAU, CONTENT GELAP
+   ============================================================ */
+.dark body, .dark main, .dark .bg-gray-50 { background-color: #0f172a !important; }
+.dark .bg-white { background-color: #1e293b !important; }
+.dark .bg-gray-100 { background-color: #1e293b !important; }
+.dark .bg-gray-200 { background-color: #334155 !important; }
+
+/* Navbar & Header TETAP hijau */
+.dark nav.hidden.md\:flex { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; }
+.dark header { background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important; }
+
+/* Typography dark */
+.dark .text-gray-900 { color: #f8fafc !important; }
+.dark .text-gray-800 { color: #f1f5f9 !important; }
+.dark .text-gray-700 { color: #e2e8f0 !important; }
+.dark .text-gray-600 { color: #cbd5e1 !important; }
+.dark .text-gray-500 { color: #94a3b8 !important; }
+.dark .text-gray-400 { color: #64748b !important; }
+
+/* Borders dark */
+.dark .border-gray-100, .dark .border-gray-200, .dark .border-gray-300 { border-color: rgba(255,255,255,0.06) !important; }
+
+/* Input dark */
+.dark input, .dark textarea, .dark select { background-color: #273549 !important; color: #e2e8f0 !important; border-color: rgba(255,255,255,0.1) !important; }
+.dark input::placeholder, .dark textarea::placeholder { color: #64748b !important; }
+
+/* Bottom nav dark */
+.dark nav.fixed.bottom-0 { background: rgba(15,23,42,0.97) !important; border-top-color: rgba(255,255,255,0.06) !important; }
+
+/* Shadow dark */
+.dark .shadow-sm { box-shadow: 0 2px 16px rgba(0,0,0,0.3) !important; }
+.dark .shadow-md { box-shadow: 0 4px 6px rgba(0,0,0,0.4) !important; }
+
+/* MOBILE HEADER CONSUMER */
+.md\:hidden.fixed.top-0.left-0.right-0.z-40 {
+    background: linear-gradient(135deg, #163832 0%, #235347 60%, #2d6b58 100%) !important;
+    border-bottom: 1px solid rgba(142,182,155,0.15) !important;
+    box-shadow: 0 4px 24px rgba(5,31,32,0.25) !important;
+}
+
+.md\:hidden.fixed.top-0 .text-green-600 {
+    color: #DAF1DE !important;
+}
+
+.md\:hidden.fixed.top-0 .text-gray-500 {
+    color: rgba(218,241,222,0.8) !important;
+}
+
+.md\:hidden.fixed.top-0 .hover\:bg-gray-100:hover {
+    background-color: rgba(142,182,155,0.2) !important;
+}
+
+.md\:hidden.fixed.top-0 #dark-icon-mobile {
+    color: #DAF1DE !important;
+}
+
+/* BOTTOM NAV CONSUMER - fix selector */
+nav.md\:hidden.fixed.bottom-0 {
+    background: rgba(255,255,255,0.97) !important;
+    backdrop-filter: blur(16px) !important;
+    border-top: 1px solid rgba(142,182,155,0.2) !important;
+    box-shadow: 0 -4px 24px rgba(5,31,32,0.08) !important;
+}
+
+nav.md\:hidden.fixed.bottom-0 .text-green-600 {
+    color: #235347 !important;
+}
+
+nav.md\:hidden.fixed.bottom-0 .text-gray-500 {
+    color: #94a3b8 !important;
+}
+
+/* Dark mode bottom nav */
+.dark nav.md\:hidden.fixed.bottom-0 {
+    background: rgba(15,23,42,0.97) !important;
+    border-top-color: rgba(255,255,255,0.06) !important;
+}
+
+.dark nav.md\:hidden.fixed.bottom-0 .text-gray-500 {
+    color: #64748b !important;
+}
+
+/* BOTTOM NAV CONSUMER - simple selector */
+nav[class*="fixed"][class*="bottom-0"] {
+    background: rgba(255,255,255,0.97) !important;
+    backdrop-filter: blur(16px) !important;
+    border-top: 2px solid rgba(142,182,155,0.3) !important;
+    box-shadow: 0 -4px 24px rgba(5,31,32,0.1) !important;
+}
+
+nav[class*="fixed"][class*="bottom-0"] a[class*="text-green"] {
+    color: #235347 !important;
+}
+
+.dark nav[class*="fixed"][class*="bottom-0"] {
+    background: rgba(15,23,42,0.97) !important;
+    border-top-color: rgba(255,255,255,0.06) !important;
+}
+
+/* Bottom nav icon & text color */
+nav[class*="fixed"][class*="bottom-0"] .text-gray-500 {
+    color: rgba(218,241,222,0.6) !important;
+}
+nav[class*="fixed"][class*="bottom-0"] .text-green-600 {
+    color: #DAF1DE !important;
+}
+nav[class*="fixed"][class*="bottom-0"] span {
+    color: inherit !important;
+}
+
+/* Bottom nav consumer - icon & text terang */
+nav[class*="md:hidden"][class*="bottom-0"] .text-gray-500 {
+    color: rgba(218,241,222,0.55) !important;
+}
+nav[class*="md:hidden"][class*="bottom-0"] .text-green-600 {
+    color: #DAF1DE !important;
+}
+nav[class*="md:hidden"][class*="bottom-0"] span.material-symbols-outlined {
+    color: inherit !important;
+}
+
+/* Dark mode bottom nav */
+.dark nav[class*="md:hidden"][class*="bottom-0"] {
+    background: linear-gradient(135deg, #020d0e 0%, #0B2B26 50%, #163832 100%) !important;
+}
+
+/* Menu Lainnya consumer mobile */
+.fixed.inset-0 > div,
+[class*="bottom-sheet"],
+div[class*="rounded-t-2xl"] {
+    background: linear-gradient(135deg, #163832 0%, #235347 100%) !important;
+    color: #DAF1DE !important;
+}
+
+div[class*="rounded-t-2xl"] p,
+div[class*="rounded-t-2xl"] span,
+div[class*="rounded-t-2xl"] a {
+    color: #DAF1DE !important;
+}
+
+/* Fix menu lainnya consumer - item list */
+div[class*="rounded-t-2xl"] a,
+div[class*="rounded-t-2xl"] button,
+div[class*="rounded-t-2xl"] .bg-white,
+div[class*="rounded-t-2xl"] .bg-gray-50,
+div[class*="rounded-t-2xl"] .hover\:bg-gray-50 {
+    background: transparent !important;
+    color: #DAF1DE !important;
+}
+
+div[class*="rounded-t-2xl"] .material-symbols-outlined,
+div[class*="rounded-t-2xl"] svg {
+    color: #DAF1DE !important;
+    stroke: #DAF1DE !important;
+}
+
+div[class*="rounded-t-2xl"] .border-t,
+div[class*="rounded-t-2xl"] .border-gray-100 {
+    border-color: rgba(218,241,222,0.2) !important;
+}
+
+/* Fix consumer more menu */
+#consumer-more-menu {
+    background: linear-gradient(180deg, #163832 0%, #0B2B26 100%) !important;
+    color: #DAF1DE !important;
+}
+
+#consumer-more-menu p,
+#consumer-more-menu span,
+#consumer-more-menu a,
+#consumer-more-menu button {
+    color: #DAF1DE !important;
+}
+
+#consumer-more-menu .border-b,
+#consumer-more-menu .border-t {
+    border-color: rgba(218,241,222,0.2) !important;
+}
+
+#consumer-more-menu a:hover {
+    background: rgba(142,182,155,0.15) !important;
+}
+#consumer-more-menu a.bg-green-50 {
+    background: rgba(142,182,155,0.2) !important;
+    color: #DAF1DE !important;
+}
+#consumer-more-menu a.bg-green-50 span {
+    color: #DAF1DE !important;
+}
+
+/* Fix tombol Lainnya di bottom nav */
+nav[class*="fixed"][class*="bottom-0"] button {
+    color: rgba(218,241,222,0.6) !important;
+}
+
+nav[class*="fixed"][class*="bottom-0"] button span {
+    color: inherit !important;
+}
